@@ -7,31 +7,28 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.5 (Dec 14, 2026)
+## Current release: 1.0.6 (Dec 14, 2026)
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.5-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.5_amd64.deb |
-| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.5-1.el8.x86_64.rpm |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.5-1.el9.x86_64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.5-1.el10.x86_64.rpm |
-| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.5-1.sles.x86_64.rpm |
-| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.5-linux-arm64.tar.gz |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.5-1.el9.aarch64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.5-1.el10.aarch64.rpm |
-| macOS 13 or newer, Apple silicon | gtedge-server-1.0.5-macos-arm64.tar.gz |
-| macOS 13 or newer, Intel | gtedge-server-1.0.5-macos-x64.tar.gz |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.6-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.6_amd64.deb |
+| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.6-1.el8.x86_64.rpm |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.6-1.el9.x86_64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.6-1.el10.x86_64.rpm |
+| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.6-1.sles.x86_64.rpm |
+| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.6-linux-arm64.tar.gz |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.6-1.el9.aarch64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.6-1.el10.aarch64.rpm |
 
 
-New in 1.0.5: video input. Attach a video in the web app and ask about it; the browser reads frames and the sound, the Model Router sends them to a video model (or the frames to an image model), and answers cite moments as [m:ss]. Limits 200 MB, 10 minutes and 64 frames by default, set by an Admin. Our models are now called GT-Spec-ALU, with the catalog badge "ALU (All Lawful Use)"; Shadow AI Detector is now SHAID. 1.0.5 also includes 1.0.4 (two-step sign-in by role, AI services for images and speech) and 1.0.3. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.5).
+New in 1.0.6: Model Router is now a main menu item in the admin console, right after Desktop management (the Model catalog group is gone; the page and its addresses are unchanged). The SHAID Sensor is now called Shadow AI Sensor. Two layout fixes. Everything in 1.0.5 (video input, GT-Spec-ALU, SHAID) and earlier is included. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
 
 Check a download:
 
-    sha256sum -c SHA256SUMS --ignore-missing          # Linux
-    shasum -a 256 -c SHA256SUMS-macos.txt             # macOS
+    sha256sum -c SHA256SUMS --ignore-missing
 
 ## Every API on one address
 
@@ -43,8 +40,8 @@ x86-64 is shown. On NVIDIA DGX Spark (DGX OS 7) or another ARM64 machine, use th
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-tar xzf gtedge-server-1.0.5-linux-amd64.tar.gz
-cd gtedge-server-1.0.5-linux-amd64
+tar xzf gtedge-server-1.0.6-linux-amd64.tar.gz
+cd gtedge-server-1.0.6-linux-amd64
 sudo scripts/install-single-node.sh --fqdn ai.example.com --admin-email you@example.com --images-dir ./images
 ```
 
@@ -68,7 +65,7 @@ RHEL 9 only, first enable the module streams:
 
 RHEL 9 and RHEL 10:
 
-    sudo dnf install ./gtedge-server-1.0.5-1.el9.x86_64.rpm     # .el10 file on RHEL 10, .aarch64 files on ARM64
+    sudo dnf install ./gtedge-server-1.0.6-1.el9.x86_64.rpm     # .el10 file on RHEL 10, .aarch64 files on ARM64
     sudo gtedge-server-setup --fqdn <your server name> --admin-email <your email>
 
 Then open https://<your server name>:8443 in a browser and sign in as `--admin-email` with the temporary password from `sudo cat /var/lib/gtedge-server/console-initial-password`. You choose a new password at first sign-in. Give your users the CA certificate from /etc/gtedge-server/tls/ca.crt, or use `--acme <email>` for a Let's Encrypt certificate.
@@ -85,12 +82,17 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 
 ## Install on macOS (Apple silicon or Intel)
 
-    shasum -a 256 -c SHA256SUMS-macos.txt
-    tar xzf gtedge-server-1.0.5-macos-arm64.tar.gz
-    cd gtedge-server-1.0.5-macos-arm64                  # Intel Macs: the macos-x64 file and folder
-    sudo bash install.sh --fqdn <your server name> --admin-email <your email>
+The macOS files for 1.0.6 are not on this release yet. Until they are added, Mac users: download the macOS files from the [1.0.5 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.5) and follow its steps. This section will be updated when the 1.0.6 macOS files are published.
 
-The server runs as launchd services and runs no AI models itself: connect a local model runner such as Ollama, LM Studio or MLX. The console temporary password is in /var/lib/gtedge-server/console-initial-password (root only).
+## Update an installed server
+
+The console has no update button yet. To update, install the new package or bundle over the old one. Back up the database first: upgrades from earlier versions are not covered by the release gates, and database changes run automatically at start.
+
+- RHEL, Rocky Linux, AlmaLinux: sudo dnf upgrade ./gtedge-server-1.0.6-1.el9.x86_64.rpm (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.6_amd64.deb (the services restart).
+- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.6 (it backs up the database first; --rollback goes back).
+
+To see which release is installed, open Security, Integrity in the console (the Release line).
 
 ## Known limits
 
