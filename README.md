@@ -8,19 +8,25 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.0
+## Current release: 1.0.2
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 | gtedge-server-1.0.0-linux-amd64.tar.gz |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.0-1.el9.x86_64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.0-1.el10.x86_64.rpm |
-| NVIDIA DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.0-linux-arm64.tar.gz |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.0-1.el9.aarch64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.0-1.el10.aarch64.rpm |
-| macOS 13 or newer, Apple silicon | gtedge-server-1.0.0-macos-arm64.tar.gz |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.2-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.2_amd64.deb |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.2-1.el9.x86_64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.2-1.el10.x86_64.rpm |
+| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.2-linux-arm64.tar.gz |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.2-1.el9.aarch64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.2-1.el10.aarch64.rpm |
+| macOS 13 or newer, Apple silicon | gtedge-server-1.0.2-macos-arm64.tar.gz |
+| macOS 13 or newer, Intel | gtedge-server-1.0.2-macos-x64.tar.gz |
+
+RHEL 8 and SUSE Linux Enterprise Server: use the 1.0.1 packages (gtedge-server-1.0.1-1.el8.x86_64.rpm, gtedge-server-1.0.1-1.sles.x86_64.rpm) from the [1.0.1 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.1) until the 1.0.2 packages are added.
+
+New in 1.0.2: two-step sign-in (TOTP) with recovery codes; images, speech, video and rerank through the gateway; Model Router modalities with a default model and a Test button per modality. See the release notes.
 
 Check a download:
 
@@ -37,8 +43,8 @@ x86-64 is shown. On NVIDIA DGX Spark (DGX OS 7) or another ARM64 machine, use th
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
-tar xzf gtedge-server-1.0.0-linux-amd64.tar.gz
-cd gtedge-server-1.0.0-linux-amd64
+tar xzf gtedge-server-1.0.2-linux-amd64.tar.gz
+cd gtedge-server-1.0.2-linux-amd64
 sudo scripts/install-single-node.sh --fqdn ai.example.com --admin-email you@example.com --images-dir ./images
 ```
 
@@ -62,7 +68,7 @@ RHEL 9 only, first enable the module streams:
 
 RHEL 9 and RHEL 10:
 
-    sudo dnf install ./gtedge-server-1.0.0-1.el9.x86_64.rpm     # .el10 file on RHEL 10, .aarch64 files on ARM64
+    sudo dnf install ./gtedge-server-1.0.2-1.el9.x86_64.rpm     # .el10 file on RHEL 10, .aarch64 files on ARM64
     sudo gtedge-server-setup --fqdn <your server name> --admin-email <your email>
 
 Then open https://<your server name>:8443 in a browser and sign in as `--admin-email` with the temporary password from `sudo cat /var/lib/gtedge-server/console-initial-password`. You choose a new password at first sign-in. Give your users the CA certificate from /etc/gtedge-server/tls/ca.crt, or use `--acme <email>` for a Let's Encrypt certificate.
@@ -77,11 +83,11 @@ The setup is safe to run again. Running it with a new `--fqdn` re-issues the cer
 
 The database needs PostgreSQL 16 with the pgvector extension and TLS. When you use your own database, install with `sudo dnf install --setopt=install_weak_deps=False ./gtedge-server-*.rpm` so the local PostgreSQL packages are skipped. The full guide is installed at /usr/share/doc/gtedge-server/README-RHEL.md.
 
-## Install on macOS (Apple silicon)
+## Install on macOS (Apple silicon or Intel)
 
     shasum -a 256 -c SHA256SUMS-macos.txt
-    tar xzf gtedge-server-1.0.0-macos-arm64.tar.gz
-    cd gtedge-server-1.0.0-macos-arm64
+    tar xzf gtedge-server-1.0.2-macos-arm64.tar.gz
+    cd gtedge-server-1.0.2-macos-arm64                  # Intel Macs: the macos-x64 file and folder
     sudo bash install.sh --fqdn <your server name> --admin-email <your email>
 
 The server runs as launchd services and runs no AI models itself: connect a local model runner such as Ollama, LM Studio or MLX. The console temporary password is in /var/lib/gtedge-server/console-initial-password (root only).
@@ -89,7 +95,7 @@ The server runs as launchd services and runs no AI models itself: connect a loca
 ## Known limits
 
 - Packages and repository metadata are unsigned.
-- Upgrades from 1.0.0-preview.1 are not tested; install 1.0.0 fresh.
+- Upgrades from earlier versions are not covered by the release gates; back up the database first. Database changes run automatically at start.
 
 ## License
 
