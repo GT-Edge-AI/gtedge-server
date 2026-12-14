@@ -16,15 +16,15 @@ Packages are unsigned. Check each download against SHA256SUMS before you install
 |---|---|
 | Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.2-linux-amd64.tar.gz |
 | Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.2_amd64.deb |
+| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.2-1.el8.x86_64.rpm |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.2-1.el9.x86_64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.2-1.el10.x86_64.rpm |
+| SUSE Linux Enterprise Server 15 SP6 or newer, and SLES 16 (x86-64) | gtedge-server-1.0.2-1.sles.x86_64.rpm |
 | NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.2-linux-arm64.tar.gz |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.2-1.el9.aarch64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.2-1.el10.aarch64.rpm |
 | macOS 13 or newer, Apple silicon | gtedge-server-1.0.2-macos-arm64.tar.gz |
 | macOS 13 or newer, Intel | gtedge-server-1.0.2-macos-x64.tar.gz |
-
-RHEL 8 and SUSE Linux Enterprise Server: use the 1.0.1 packages (gtedge-server-1.0.1-1.el8.x86_64.rpm, gtedge-server-1.0.1-1.sles.x86_64.rpm) from the [1.0.1 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.1) until the 1.0.2 packages are added.
 
 New in 1.0.2: two-step sign-in (TOTP) with recovery codes; images, speech, video and rerank through the gateway; Model Router modalities with a default model and a Test button per modality. See the release notes.
 
