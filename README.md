@@ -17,12 +17,16 @@ Unsigned preview. Check each download against SHA256SUMS before you install it.
 | Ubuntu Server 24.04 or 22.04, x86-64 | gtedge-server-1.0.0-preview.1-linux-amd64.tar.gz |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.0.preview.1-1.el9.x86_64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.0.preview.1-1.el10.x86_64.rpm |
+| NVIDIA DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.0-preview.1-linux-arm64.tar.gz |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.0.preview.1-1.el9.aarch64.rpm |
 
 Check a download:
 
     sha256sum -c SHA256SUMS --ignore-missing
 
-## Install on Ubuntu Server 24.04 or 22.04 (x86-64)
+## Install on Ubuntu Server 24.04 or 22.04
+
+x86-64 is shown. On NVIDIA DGX Spark (DGX OS 7) or another ARM64 machine, use the `linux-arm64` file and folder instead.
 
 ```bash
 sha256sum -c SHA256SUMS --ignore-missing
@@ -37,7 +41,7 @@ The bundle contains the installer, the Helm chart, the two container images (ser
 
 ### Requirements
 
-- x86_64 server or VM. On RHEL 9 VMs, use CPU type "host" so AVX2 is available.
+- x86_64 or aarch64 (ARM64) server or VM. On x86_64 RHEL 9 VMs, use CPU type "host" so AVX2 is available.
 - Node.js 22, PostgreSQL 16 with pgvector, and Valkey or Redis. These come from the standard RHEL AppStream repositories. Nothing comes from EPEL.
 - The server runs no AI models itself. It connects to your separate inference hosts.
 
@@ -49,7 +53,7 @@ RHEL 9 only, first enable the module streams:
 
 RHEL 9 and RHEL 10:
 
-    sudo dnf install ./gtedge-server-1.0.0.preview.1-1.el9.x86_64.rpm     # use the .el10 file on RHEL 10
+    sudo dnf install ./gtedge-server-1.0.0.preview.1-1.el9.x86_64.rpm     # .el10 file on RHEL 10, .el9.aarch64 file on ARM64
     sudo gtedge-server-setup --host <your server name> --admin-email <your email>
 
 Then open https://<your server name>:8443 in a browser. Give your users the CA certificate from /etc/gtedge-server/tls/ca.crt.
@@ -67,7 +71,7 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 ## Known limits of this preview
 
 - Packages and repository metadata are unsigned.
-- x86_64 only. arm64 packages will follow later.
+- ARM64: Ubuntu bundle and RHEL 9 rpm. A RHEL 10 ARM64 rpm will follow later.
 - Upgrades from one preview to the next are not tested yet.
 
 ## License
