@@ -7,26 +7,26 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.6 (Dec 14, 2026)
+## Current release: 1.0.7 (Dec 14, 2026)
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.6-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.6_amd64.deb |
-| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.6-1.el8.x86_64.rpm |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.6-1.el9.x86_64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.6-1.el10.x86_64.rpm |
-| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.6-1.sles.x86_64.rpm |
-| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.6-linux-arm64.tar.gz |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.6-1.el9.aarch64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.6-1.el10.aarch64.rpm |
-| macOS 13 or newer, Apple silicon | gtedge-server-1.0.6-macos-arm64.tar.gz |
-| macOS 13 or newer, Intel | gtedge-server-1.0.6-macos-x64.tar.gz |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.7-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.7_amd64.deb |
+| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.7-1.el8.x86_64.rpm |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.7-1.el9.x86_64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.7-1.el10.x86_64.rpm |
+| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.7-1.sles.x86_64.rpm |
+| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.7-linux-arm64.tar.gz |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.7-1.el9.aarch64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.7-1.el10.aarch64.rpm |
 
 
-New in 1.0.6: Model Router is now a main menu item in the admin console, right after Desktop management (the Model catalog group is gone; the page and its addresses are unchanged). The SHAID Sensor is now called Shadow AI Sensor. Two layout fixes. Everything in 1.0.5 (video input, GT-Spec-ALU, SHAID) and earlier is included. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
+New in 1.0.7: **Software updates from the console.** Admins open Server administration > Updates to check for a new release and install it with Update now: the file is checked against SHA256SUMS, the database is backed up, the server restarts, and a failed update is rolled back with the cause shown. Download only and Upload package (for servers without internet access) are there too. Everything in 1.0.6 (Model Router in the main menu, Shadow AI Sensor) and earlier is included. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.7).
+
+macOS: the 1.0.7 macOS files are not on this release yet. Until they are added, use the macOS files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
 
 Check a download:
 
@@ -85,6 +85,8 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 
 ## Install on macOS (Apple silicon or Intel)
 
+The 1.0.7 macOS files are not on this release yet. Until they are added, use the files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6) with the steps below (file names with 1.0.6).
+
     shasum -a 256 -c SHA256SUMS-macos.txt
     tar xzf gtedge-server-1.0.6-macos-arm64.tar.gz
     cd gtedge-server-1.0.6-macos-arm64                  # Intel Macs: the macos-x64 file and folder
@@ -94,11 +96,13 @@ The server runs as launchd services and runs no AI models itself: connect a loca
 
 ## Update an installed server
 
-The console has no update button yet. To update, install the new package or bundle over the old one. Back up the database first: upgrades from earlier versions are not covered by the release gates, and database changes run automatically at start.
+From 1.0.7: in the console, open Server administration > Updates, then Check for updates and Update now. The page checks the file's SHA-256, backs up the database, installs, restarts and checks the new version, and rolls back with the cause shown if anything fails. Servers without internet access: download the file and SHA256SUMS on another computer, then use Upload package on the same page. Back up first. To switch console updates off, set GTES_UPDATES=off in /etc/gtedge-server/server.env.
 
-- RHEL, Rocky Linux, AlmaLinux: sudo dnf upgrade ./gtedge-server-1.0.6-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.6_amd64.deb (the services restart).
-- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.6 (it backs up the database first; --rollback goes back).
+From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
+
+- RHEL, Rocky Linux, AlmaLinux: sudo dnf upgrade ./gtedge-server-1.0.7-1.el9.x86_64.rpm (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.7_amd64.deb (the services restart).
+- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.7 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
 To see which release is installed, open Security, Integrity in the console (the Release line).
@@ -106,7 +110,7 @@ To see which release is installed, open Security, Integrity in the console (the 
 ## Known limits
 
 - Packages and repository metadata are unsigned.
-- Upgrades from earlier versions are not covered by the release gates; back up the database first. Database changes run automatically at start.
+- Console updates (Server administration > Updates) are covered by the release gates for .rpm and .deb packages; for the install bundle and macOS they are new and not yet gated. Back up the database first. A failed update puts the previous program back but does not restore the database by itself.
 
 ## License
 
