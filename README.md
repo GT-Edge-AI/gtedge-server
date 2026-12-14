@@ -3,7 +3,6 @@
 Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, model catalog and admin console from GT Edge AI. This repository holds downloads and install steps only. It contains no source code.
 
 - Includes 5 free commercial use licenses.
-- Server allows 5 desktop apps with SAD turned on, for testing.
 - No support included. For support or more licenses, contact sales: https://gtedge.ai
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
@@ -99,4 +98,4 @@ The server runs as launchd services and runs no AI models itself: connect a loca
 
 ## License
 
-GT Edge AI EULA. Includes 5 free commercial use licenses. Server allows 5 desktop apps with SAD turned on, for testing. No support included.
+GT Edge AI EULA. Includes 5 free commercial use licenses. No support included.
