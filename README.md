@@ -17,7 +17,6 @@ Unsigned preview. Check each download against SHA256SUMS before you install it.
 | Ubuntu Server 24.04 or 22.04, x86-64 | gtedge-server-1.0.0-preview.1-linux-amd64.tar.gz |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.0.preview.1-1.el9.x86_64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.0.preview.1-1.el10.x86_64.rpm |
-| RHEL 8.10, Rocky Linux 8, AlmaLinux 8 (x86-64), with your own PostgreSQL 16 + pgvector server only | gtedge-server-1.0.0.preview.1-1.el8.x86_64.rpm |
 
 Check a download:
 
@@ -69,7 +68,6 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 
 - Packages and repository metadata are unsigned.
 - x86_64 only. arm64 packages will follow later.
-- RHEL 8 works only with your own PostgreSQL 16 server with pgvector (RHEL 8 does not ship pgvector). On RHEL 8, run `sudo dnf module enable -y nodejs:22` first.
 - Upgrades from one preview to the next are not tested yet.
 
 ## License
