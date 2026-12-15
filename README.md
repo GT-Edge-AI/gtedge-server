@@ -7,18 +7,18 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.12 (Dec 15, 2026)
+## Current release: 1.0.13 (Dec 15, 2026)
 
-README updated Dec 15, 2026 for 1.0.12.
+README updated Dec 15, 2026 for 1.0.13.
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
-1.0.12 is Ubuntu only (x86-64).
+1.0.13 is Ubuntu only (x86-64).
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.12-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.12_amd64.deb |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.13-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.13_amd64.deb |
 
 Other platforms (RHEL, Rocky Linux, AlmaLinux, SUSE, ARM64): use 1.0.9 from the [1.0.9 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.9).
 
@@ -31,6 +31,8 @@ Other platforms (RHEL, Rocky Linux, AlmaLinux, SUSE, ARM64): use 1.0.9 from the 
 | NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.9-linux-arm64.tar.gz |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el9.aarch64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el10.aarch64.rpm |
+
+New in 1.0.13: Messaging connectors (17 platforms); menu visibility; LogicMonitor SIEM connector; environment name on the sign-in screens; download a reply as DOCX, PDF, Markdown, TXT, CSV or JSON; Settings forms line up; Feedback for post-training loads again; Debian 12 and 13 packages. See the [1.0.13 release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.13).
 
 New in 1.0.12: 60 TPS default rate limit and an Unlimited TPS option; Max concurrent requests per inference host; System information dashboards in the web app; friendly model names ("Kenya v5" kept); hosted models in the GT Model Catalog; fixed Admin view / User view and update check, with automatic update checks on by default; release notes and outside links open inside the app; resizable table columns; no stale pages after an update. See the [1.0.12 release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.12).
 
@@ -113,7 +115,7 @@ From 1.0.7: in the console, open Server administration > Updates, then Check for
 From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
 
 - RHEL, Rocky Linux, AlmaLinux (1.0.9 is the latest for these): sudo dnf upgrade ./gtedge-server-1.0.9-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.12_amd64.deb (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.13_amd64.deb (the services restart).
 - Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.12 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
