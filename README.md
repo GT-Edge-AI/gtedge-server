@@ -7,26 +7,26 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.7 (Dec 14, 2026)
+## Current release: 1.0.9 (Dec 14, 2026)
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.7-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.7_amd64.deb |
-| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.7-1.el8.x86_64.rpm |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.7-1.el9.x86_64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.7-1.el10.x86_64.rpm |
-| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.7-1.sles.x86_64.rpm |
-| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.7-linux-arm64.tar.gz |
-| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.7-1.el9.aarch64.rpm |
-| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.7-1.el10.aarch64.rpm |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.9-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.9_amd64.deb |
+| RHEL 8, Rocky Linux 8, AlmaLinux 8 (x86-64, external PostgreSQL 16 + pgvector) | gtedge-server-1.0.9-1.el8.x86_64.rpm |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (x86-64) | gtedge-server-1.0.9-1.el9.x86_64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (x86-64) | gtedge-server-1.0.9-1.el10.x86_64.rpm |
+| SUSE Linux Enterprise Server 15 SP6 or newer (x86-64) | gtedge-server-1.0.9-1.sles.x86_64.rpm |
+| NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.9-linux-arm64.tar.gz |
+| RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el9.aarch64.rpm |
+| RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el10.aarch64.rpm |
 
 
-New in 1.0.7: **Software updates from the console.** Admins open Server administration > Updates to check for a new release and install it with Update now: the file is checked against SHA256SUMS, the database is backed up, the server restarts, and a failed update is rolled back with the cause shown. Download only and Upload package (for servers without internet access) are there too. Everything in 1.0.6 (Model Router in the main menu, Shadow AI Sensor) and earlier is included. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.7).
+New in 1.0.9: **Model Router/API Endpoints and Models checkboxes.** Admins offer chosen models and agents as OpenAI-compatible API endpoints that outside apps can call, with keys (gte_) that each have their own model and agent access, are shown once and can be revoked; agents are called as the model `agent:<slug>`. On Model Router/Models, tick models to remove or hide them from the Model Router, and Restore puts them back. Also new: sign-in security (passwords set by someone else must be changed at the next sign-in, and every local-password account sets up an authenticator app; single sign-on users are exempt), the Server administration/Users page, the Model Router menu arranged like GT Edge Desktop, all agent configuration options back on Agents/Configuration, United States first in country menus, Parent/Page titles, and the name Shadow AI throughout. Updates: Server administration/Updates shows a status row at the top, and Update now is always shown (enabled only when a newer version exists). Everything in 1.0.7 and earlier is included. See the [release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.9).
 
-macOS: the 1.0.7 macOS files are not on this release yet. Until they are added, use the macOS files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
+macOS: the 1.0.9 macOS files are not part of this release. Until then, use the macOS files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
 
 Check a download:
 
@@ -85,7 +85,7 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 
 ## Install on macOS (Apple silicon or Intel)
 
-The 1.0.7 macOS files are not on this release yet. Until they are added, use the files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6) with the steps below (file names with 1.0.6).
+The 1.0.9 macOS files are not part of this release. Until then, use the files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6) with the steps below (file names with 1.0.6).
 
     shasum -a 256 -c SHA256SUMS-macos.txt
     tar xzf gtedge-server-1.0.6-macos-arm64.tar.gz
@@ -96,13 +96,13 @@ The server runs as launchd services and runs no AI models itself: connect a loca
 
 ## Update an installed server
 
-From 1.0.7: in the console, open Server administration > Updates, then Check for updates and Update now. The page checks the file's SHA-256, backs up the database, installs, restarts and checks the new version, and rolls back with the cause shown if anything fails. Servers without internet access: download the file and SHA256SUMS on another computer, then use Upload package on the same page. Back up first. To switch console updates off, set GTES_UPDATES=off in /etc/gtedge-server/server.env.
+From 1.0.7: in the console, open Server administration > Updates, then Check for updates and Update now. The page checks the file's SHA-256, backs up the database, installs, restarts and checks the new version, and rolls back with the cause shown if anything fails. Servers without internet access: download the file and SHA256SUMS on another computer, then use Upload package on the same page. Back up first. After updating to 1.0.9, each local-password user sets up an authenticator app at the next sign-in. To switch console updates off, set GTES_UPDATES=off in /etc/gtedge-server/server.env.
 
 From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
 
-- RHEL, Rocky Linux, AlmaLinux: sudo dnf upgrade ./gtedge-server-1.0.7-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.7_amd64.deb (the services restart).
-- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.7 (it backs up the database first; --rollback goes back).
+- RHEL, Rocky Linux, AlmaLinux: sudo dnf upgrade ./gtedge-server-1.0.9-1.el9.x86_64.rpm (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.9_amd64.deb (the services restart).
+- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.9 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
 To see which release is installed, open Security, Integrity in the console (the Release line).
