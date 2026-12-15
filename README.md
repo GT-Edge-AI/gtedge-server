@@ -7,18 +7,18 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.10 (Dec 15, 2026)
+## Current release: 1.0.11 (Dec 15, 2026)
 
-README updated Dec 15, 2026 for 1.0.10.
+README updated Dec 15, 2026 for 1.0.11.
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
-1.0.10 is Ubuntu only (x86-64).
+1.0.11 is Ubuntu only (x86-64).
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.10-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.10_amd64.deb |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.11-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.11_amd64.deb |
 
 Other platforms (RHEL, Rocky Linux, AlmaLinux, SUSE, ARM64): use 1.0.9 from the [1.0.9 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.9).
 
@@ -32,9 +32,11 @@ Other platforms (RHEL, Rocky Linux, AlmaLinux, SUSE, ARM64): use 1.0.9 from the 
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el9.aarch64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el10.aarch64.rpm |
 
+New in 1.0.11: password sign-in for people in a tenant (org model), with the forced password change, two-factor sign-in and password reset unchanged; a Tenant Owner flag that gives Gen 3 Environment Admin and Tenant Owner rights inside the tenant; tenant accounts use the web app only and get a clear message instead of the Control Panel; rate limits and server-wide settings stay with Super Admins. See the [1.0.11 release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.11).
+
 New in 1.0.10: the web app opens at the server root (console at /console/), a Gen 3 look and feel, an Info Center menu, Agents Import and Export, persistent branding, password reset and welcome emails, GT Helper (in-app help chat), Settings/Rate limits (shipped default 1000 requests per minute and 40 tokens per second) and Feedback for post-training (off by default). See the [1.0.10 release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.10).
 
-macOS: the 1.0.10 and 1.0.9 macOS files are not part of these releases. Until then, use the macOS files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
+macOS: the 1.0.11, 1.0.10 and 1.0.9 macOS files are not part of these releases. Until then, use the macOS files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6).
 
 Check a download:
 
@@ -93,7 +95,7 @@ The database needs PostgreSQL 16 with the pgvector extension and TLS. When you u
 
 ## Install on macOS (Apple silicon or Intel)
 
-The 1.0.10 and 1.0.9 macOS files are not part of these releases. Until then, use the files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6) with the steps below (file names with 1.0.6).
+The 1.0.11, 1.0.10 and 1.0.9 macOS files are not part of these releases. Until then, use the files from the [1.0.6 release](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.6) with the steps below (file names with 1.0.6).
 
     shasum -a 256 -c SHA256SUMS-macos.txt
     tar xzf gtedge-server-1.0.6-macos-arm64.tar.gz
@@ -109,8 +111,8 @@ From 1.0.7: in the console, open Server administration > Updates, then Check for
 From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
 
 - RHEL, Rocky Linux, AlmaLinux (1.0.9 is the latest for these): sudo dnf upgrade ./gtedge-server-1.0.9-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.10_amd64.deb (the services restart).
-- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.10 (it backs up the database first; --rollback goes back).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.11_amd64.deb (the services restart).
+- Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.11 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
 To see which release is installed, open Security, Integrity in the console (the Release line).
