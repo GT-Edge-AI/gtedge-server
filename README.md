@@ -7,19 +7,19 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.17 (Dec 15, 2026)
+## Current release: 1.0.18 (Dec 16, 2026)
 
-README updated Dec 15, 2026 for 1.0.17.
+README updated Dec 16, 2026 for 1.0.18.
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
-1.0.17 is for Ubuntu, and Debian 12 and 13 (x86-64).
+1.0.18 is for Ubuntu, and Debian 12 and 13 (x86-64).
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.17-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.17_amd64.deb |
-| Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.17_debian12_amd64.deb |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.18-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.18_amd64.deb |
+| Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.18_debian12_amd64.deb |
 | Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.16_debian12_amd64.deb |
 | Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.15_debian12_amd64.deb |
 
@@ -34,6 +34,8 @@ Other platforms (RHEL, Rocky Linux, AlmaLinux, SUSE, ARM64): use 1.0.9 from the 
 | NVIDIA® DGX Spark (DGX OS 7), Ubuntu Server 24.04 or 22.04, ARM64 | gtedge-server-1.0.9-linux-arm64.tar.gz |
 | RHEL 9.4 or later, Rocky Linux 9, AlmaLinux 9 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el9.aarch64.rpm |
 | RHEL 10, Rocky Linux 10, AlmaLinux 10 (ARM64 / aarch64) | gtedge-server-1.0.9-1.el10.aarch64.rpm |
+
+New in 1.0.18: news source logos at the top-left of the Model News and AI Regulations tiles in the web app Info Center, the FedRAMP Inference page shows its content again, License and the Shadow AI pages show content on the first visit, the reset password page works and its card lines up with the sign-in card, plus console sign-in file, provider flag and Model Router fixes. See the [1.0.18 release notes](https://github.com/GT-Edge-AI/gtedge-server/releases/tag/v1.0.18).
 
 New in 1.0.16: storage connectors (S3-compatible, Google Drive, OneDrive and SharePoint) with permission-aware retrieval on by default, a drag-and-drop document search pipeline builder, admin-approved agent file writes, global embedding models with filters, a Super Admin switch for required two-factor sign-in, and a Defense submenu in the Info Center.
 
@@ -124,7 +126,7 @@ From 1.0.7: in the console, open Server administration > Updates, then Check for
 From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
 
 - RHEL, Rocky Linux, AlmaLinux (1.0.9 is the latest for these): sudo dnf upgrade ./gtedge-server-1.0.9-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.17_amd64.deb (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.18_amd64.deb (the services restart).
 - Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.12 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
