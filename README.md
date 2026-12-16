@@ -7,18 +7,19 @@ Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, mod
 
 Get the files from the [Releases page](https://github.com/GT-Edge-AI/gtedge-server/releases). More: https://gtedge.ai/server
 
-## Current release: 1.0.16 (Dec 15, 2026)
+## Current release: 1.0.17 (Dec 15, 2026)
 
-README updated Dec 15, 2026 for 1.0.16.
+README updated Dec 15, 2026 for 1.0.17.
 
 Packages are unsigned. Check each download against SHA256SUMS before you install it.
 
-1.0.16 is for Ubuntu, and Debian 12 and 13 (x86-64).
+1.0.17 is for Ubuntu, and Debian 12 and 13 (x86-64).
 
 | For | File |
 |---|---|
-| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.16-linux-amd64.tar.gz |
-| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.16_amd64.deb |
+| Ubuntu Server 24.04 or 22.04, x86-64 (install bundle) | gtedge-server-1.0.17-linux-amd64.tar.gz |
+| Ubuntu Server 24.04 and 26.04 LTS, x86-64 (.deb) | gtedge-server_1.0.17_amd64.deb |
+| Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.17_debian12_amd64.deb |
 | Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.16_debian12_amd64.deb |
 | Debian 12 and 13, x86-64 (.deb, built on Debian 12) | gtedge-server_1.0.15_debian12_amd64.deb |
 
@@ -123,7 +124,7 @@ From 1.0.7: in the console, open Server administration > Updates, then Check for
 From 1.0.6 or earlier (no Updates page yet), install the new package or bundle over the old one once. Back up the database first; database changes run automatically at start.
 
 - RHEL, Rocky Linux, AlmaLinux (1.0.9 is the latest for these): sudo dnf upgrade ./gtedge-server-1.0.9-1.el9.x86_64.rpm (the services restart).
-- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.16_amd64.deb (the services restart).
+- Ubuntu .deb: sudo apt install ./gtedge-server_1.0.17_amd64.deb (the services restart).
 - Ubuntu install bundle: unpack the new bundle and run sudo scripts/install-single-node.sh --images-dir ./images --tag 1.0.12 (it backs up the database first; --rollback goes back).
 - macOS: unpack the new file and run sudo bash install.sh again; it keeps your settings and data.
 
