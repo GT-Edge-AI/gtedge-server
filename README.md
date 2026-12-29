@@ -121,7 +121,7 @@ The 1.0.12, 1.0.11, 1.0.10 and 1.0.9 macOS files are not part of these releases.
     cd gtedge-server-1.0.6-macos-arm64                  # Intel Macs: the macos-x64 file and folder
     sudo bash install.sh --fqdn <your server name> --admin-email <your email>
 
-The server runs as launchd services and runs no AI models itself: connect a local model runner such as Ollama, LM Studio or MLX. The console temporary password is in /var/lib/gtedge-server/console-initial-password (root only).
+The server runs as launchd services and runs no AI models itself: connect a local model runner such as llama.cpp, vLLM or MLX. The console temporary password is in /var/lib/gtedge-server/console-initial-password (root only).
 
 ## Update an installed server
 
