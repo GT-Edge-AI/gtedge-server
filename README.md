@@ -1,6 +1,6 @@
-# GT Edge AI Server: downloads
+# GT Edge Server: downloads
 
-Release downloads for **GT Edge AI Server** (Gen 4), the private AI gateway, model catalog and admin console from GT Edge AI. This repository holds downloads and install steps only. It contains no source code.
+Release downloads for **GT Edge Server** (Gen 4), the private AI gateway, model catalog and admin console from GT Edge AI. This repository holds downloads and install steps only. It contains no source code.
 
 - Includes 5 free commercial use licenses.
 - No support included. For support or more licenses, contact sales: https://gtedge.ai
